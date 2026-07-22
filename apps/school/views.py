@@ -4,12 +4,11 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from .models import TeacherModel
 from .serializers import TeacherSerializer, TeacherReadSerializer, DataSerializer
-from utils.views import CustomPaginationClass
 
 class TeacherModelViewSet(ModelViewSet):
     queryset = TeacherModel.objects.all()
     serializer_class = TeacherSerializer
-
+    pagination_class = None
     """
     CRUD operations for TeacherModel:
     create = post -> CREATE
@@ -22,11 +21,6 @@ class TeacherModelViewSet(ModelViewSet):
     
     destroy = delete (with id) -> DELETE
     """
-
-    def list(self, request, *args, **kwargs):
-        teachers = self.get_queryset()
-        serializer = TeacherReadSerializer(teachers, many=True)
-        return Response(serializer.data)
 
     @action(detail=False, methods=['get'], url_path='action')
     def custom_action(self, request):

@@ -20,6 +20,7 @@ ALLOWED_HOSTS = ['*']
 CUSTOM_APPS = [
     'apps.school',
     'apps.books',
+    'apps.authy',
 ]
 
 INSTALLED_APPS = [
@@ -43,6 +44,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+AUTH_USER_MODEL = 'authy.UserModel'
 ROOT_URLCONF = 'ptest.urls'
 
 TEMPLATES = [
@@ -112,5 +114,8 @@ STATIC_URL = 'static/'
 
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 2
+    'PAGE_SIZE': 2,
+        'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
 }
